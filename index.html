@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>StyleVerse World Academy — Unisex Salon, Bridal & Brand Store</title>
+<link rel="icon" type="image/png" href="styleverse_logo.png">
+<link rel="apple-touch-icon" href="styleverse_logo.png">
+<meta name="theme-color" content="#0f172a">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+  body { background: #f8fafc; color: #0f172a; padding-bottom: 85px; }
+  .ticker-bar { background: #0f172a; color: #facc15; padding: 8px 0; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 700; border-bottom: 2px solid #eab308; }
+  .ticker-track { display: inline-block; will-change: transform; }
+  .header { background: #ffffff; padding: 14px 12px; text-align: center; border-bottom: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .brand-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 4px; }
+  .brand-logo { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1.5px solid #eab308; background: #0f172a; }
+  .brand-title { font-size: 23px; font-weight: 900; letter-spacing: -0.5px; }
+  .g-blue { color: #2563eb; } .g-red { color: #dc2626; } .g-yellow { color: #d97706; } .g-green { color: #16a34a; }
+  .subtitle { font-size: 12px; color: #475569; font-weight: 600; margin-bottom: 10px; }
+  .pill-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .pill-btn { border: 1.5px solid #cbd5e1; background: #f1f5f9; color: #0f172a; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .pill-btn.active-voice { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .pill-btn.verified-badge { background: #fef9c3; border-color: #eab308; color: #854d0e; cursor: default; }
+  .search-box { max-width: 600px; margin: 12px auto 0; display: flex; gap: 6px; padding: 0 12px; }
+  .search-input { flex: 1; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 999px; font-size: 14px; outline: none; background: #fff; }
+  .mic-btn { background: #eff6ff; border: 1.5px solid #3b82f6; color: #1d4ed8; border-radius: 50%; width: 42px; height: 42px; font-size: 18px; cursor: pointer; }
+  .search-btn { background: #2563eb; color: #fff; border: none; border-radius: 999px; padding: 0 16px; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .container { max-width: 640px; margin: 0 auto; padding: 12px; }
+  .booking-banner { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #f59e0b; border-radius: 14px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .booking-info h3 { font-size: 14px; color: #92400e; font-weight: 800; }
+  .booking-info p { font-size: 11.5px; color: #78350f; margin-top: 2px; }
+  .book-cta { background: #d97706; color: #fff; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 800; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+  .coach-card { background: #ffffff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(37,99,235,0.06); }
+  .coach-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #16a34a; margin-bottom: 6px; }
+  .coach-text { font-size: 14px; line-height: 1.55; color: #1e293b; font-weight: 500; min-height: 44px; }
+  .coach-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .c-btn { padding: 7px 12px; border-radius: 8px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .c-speak { background: #16a34a; color: #fff; }
+  .c-stop { background: #dc2626; color: #fff; }
+  .c-video { background: #e11d48; color: #fff; }
+  .sec-title { font-size: 15px; font-weight: 800; color: #0f172a; margin: 14px 0 8px; display: flex; align-items: center; gap: 6px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px; cursor: pointer; transition: 0.15s; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  .card:active { transform: scale(0.98); border-color: #2563eb; }
+  .card h4 { font-size: 13px; font-weight: 800; color: #1e3a8a; margin-bottom: 3px; }
+  .card p { font-size: 11.5px; color: #475569; line-height: 1.35; }
+  .price-tag { display: inline-block; margin-top: 5px; background: #ecfdf5; color: #065f46; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 6px; }
+  .buy-tag { display: inline-block; margin-top: 5px; background: #eff6ff; color: #1d4ed8; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 6px; }
+  .share-box { margin-top: 18px; background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 14px; padding: 14px; text-align: center; }
+  .share-btn { background: #16a34a; color: #fff; border: none; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 13.5px; cursor: pointer; margin-top: 8px; }
+  .footer-note { text-align: center; font-size: 11px; color: #64748b; margin-top: 12px; }
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1.5px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 4px; z-index: 999; }
+  .nav-item { background: none; border: none; font-size: 11px; font-weight: 700; color: #475569; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+  .nav-item.active { color: #2563eb; }
+</style>
+</head>
+<body>
+
+<div class="ticker-bar">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<div class="header">
+  <div class="brand-row">
+    <img src="styleverse_logo.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
+    <div class="brand-title">
+      <span class="g-blue">Style</span><span class="g-red">Verse</span> <span class="g-yellow">World</span> <span class="g-green">Academy</span>
+    </div>
+  </div>
+  <div class="subtitle" id="subTitle"></div>
+  <div class="pill-row">
+    <button class="pill-btn" id="langBtn" onclick="cycleLang()"></button>
+    <button class="pill-btn active-voice" id="voiceToggleBtn" onclick="toggleVoice()"></button>
+    <span class="pill-btn verified-badge" id="verifiedBadge"></span>
+  </div>
+  <div class="search-box">
+    <input type="text" class="search-input" id="searchInput" onkeydown="if(event.key==='Enter') handleSearch()">
+    <button class="mic-btn" onclick="startMic()" title="Voice Search">🎙️</button>
+    <button class="search-btn" id="searchBtn" onclick="handleSearch()"></button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="booking-banner">
+    <div class="booking-info">
+      <h3 id="bookTitle"></h3>
+      <p id="bookDesc"></p>
+    </div>
+    <button class="book-cta" id="bookBtn" onclick="bookSession()"></button>
+  </div>
+
+  <div class="coach-card">
+    <div class="coach-top">
+      <span id="liveTag"></span>
+      <span>🇮🇳 & 🌍 Global</span>
+    </div>
+    <div class="coach-text" id="coachText"></div>
+    <div class="coach-actions">
+      <button class="c-btn c-speak" id="speakBtn" onclick="speakCurrent()"></button>
+      <button class="c-btn c-stop" id="stopBtn" onclick="stopSpeech()"></button>
+      <button class="c-btn c-video" id="videoBtn" onclick="openBeautyVideos()"></button>
+    </div>
+  </div>
+
+  <div id="secCourse">
+    <div class="sec-title" id="titleCourse"></div>
+    <div class="grid-2" id="gridCourse"></div>
+  </div>
+
+  <div id="secRates">
+    <div class="sec-title" id="titleRates"></div>
+    <div class="grid-2" id="gridRates"></div>
+  </div>
+
+  <div id="secMall">
+    <div class="sec-title" id="titleMall"></div>
+    <div class="grid-2" id="gridMall"></div>
+  </div>
+
+  <div class="share-box">
+    <div style="font-weight:800;font-size:14px;color:#065f46;" id="shareHeading"></div>
+    <button class="share-btn" id="shareBtn" onclick="shareWhatsApp()"></button>
+    <div class="footer-note" id="footerNote"></div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="scrollToSec('top')"><span>🏠</span><span id="navHome"></span></button>
+  <button class="nav-item" onclick="scrollToSec('secCourse')"><span>🎓</span><span id="navCourse"></span></button>
+  <button class="nav-item" onclick="scrollToSec('secRates')"><span>✂️</span><span id="navRates"></span></button>
+  <button class="nav-item" onclick="scrollToSec('secMall')"><span>🛍️</span><span id="navMall"></span></button>
+</div>
+
+<script>
+const LOCKED_UPI = "dc91deepak@oksbi";
+const LOCKED_TAG = "priceguard-21";
+
+let curLang = "hi";
+let voiceOn = true;
+let lastSpokenText = "";
+
+const DATA = {
+  hi: {
+    speechCode: "hi-IN",
+    ticker: "👑 StyleVerse World Academy LIVE • Unisex सैलून, ब्राइडल मेकअप, ब्यूटीशियन कोर्स और ग्लोबल ब्रांड्स स्टोर • हर सर्विस का असली रेट और ओरिजिनल प्रोडक्ट्स • ",
+    subTitle: "Unisex सैलून, ब्राइडल ब्यूटी एकेडमी और वर्ल्ड नंबर-1 ब्रांड्स स्टोर",
+    langBtn: "🌐 भाषा: हिंदी",
+    voiceOn: "🔊 आवाज़: चालू",
+    voiceOff: "🔇 आवाज़: बंद",
+    verifiedBadge: "🔒 ऑफिशियल वेरिफाइड स्टोर",
+    searchPh: "हेयरकट, ब्राइडल, फेशियल या कोर्स पूछें...",
+    searchBtn: "खोजें",
+    bookTitle: "👑 ऑनलाइन ब्यूटी क्लास व सैलून अपॉइंटमेंट",
+    bookDesc: "सीधे मास्टर ब्यूटी एक्सपर्ट से ट्रेनिंग या ब्राइडल बुकिंग करें",
+    bookBtn: "बुक करें ₹199",
+    liveTag: "⚡ 0.01s LIVE • बोलने वाला ब्यूटी व सैलून कोच",
+    welcome: "नमस्ते! StyleVerse World Academy में स्वागत है। नीचे किसी भी कोर्स चैप्टर, सैलून रेट कार्ड या ब्रांडेड प्रोडक्ट पर टैप करें—मैं शून्य से प्रोफेशनल ब्यूटीशियन बनने, सैलून खोलने और असली ब्रांड्स की पूरी जानकारी बोलकर बताऊँगा।",
+    speakBtn: "🔊 ऊँची आवाज़ में सुनें",
+    stopBtn: "⏹️ आवाज़ रोकें",
+    videoBtn: "▶️ AI ब्यूटी वीडियो देखें",
+    titleCourse: "🎓 Zero से Pro ब्यूटीशियन व सैलून कोर्स (10 चैप्टर)",
+    titleRates: "✂️ सैलून व पार्लर के असली रेट कार्ड (ठगी से बचें)",
+    titleMall: "🛍️ वर्ल्ड नंबर-1 सैलून व ब्यूटी ब्रांड्स मॉल (Ladies & Gents)",
+    shareHeading: "अपने दोस्तों, बहनों और छात्रों को यह फ्री ऐप भेजें",
+    shareBtn: "📲 WhatsApp पर शेयर करें",
+    footerNote: "StyleVerse World Academy • Official Verified Partner Store • Global & India",
+    navHome: "होम कोच",
+    navCourse: "ब्यूटी कोर्स",
+    navRates: "असली रेट",
+    navMall: "ब्रांड मॉल",
+    courses: [
+      { t: "1. शून्य (Zero) से शुरुआत व स्किन टाइप", d: "ऑयली, ड्राई और सेंसिटिव स्किन की पहचान करना।", s: "अध्याय 1: किसी भी ब्यूटी ट्रीटमेंट से पहले ग्राहक की स्किन टाइप पहचानना सबसे ज़रूरी है। ऑयली स्किन पर जेल-बेस्ड और ड्राई स्किन पर क्रीम-बेस्ड प्रोडक्ट लगाएं।" },
+      { t: "2. थ्रेडिंग, वैक्सिंग और क्लीनअप", d: "हाइजीन, सही एंगल और बिना दर्द वैक्सिंग तकनीक।", s: "अध्याय 2: आइब्रो थ्रेडिंग में चेहरे के आकार के अनुसार आर्क बनाएं। रिका वैक्स हमेशा बालों की दिशा में लगाएं और उल्टी दिशा में स्ट्रिप खींचें।" },
+      { t: "3. प्रोफेशनल फेशियल व ब्लीच स्टेप्स", d: "क्लींजिंग, स्क्रब, स्टीम, मसाज पॉइंट्स और पैक।", s: "अध्याय 3: प्रोफेशनल फेशियल में 15 मिनट ऊपर की दिशा में प्रेशर पॉइंट्स मसाज करें। इससे चेहरे पर तुरंत प्राकृतिक ग्लो आता है।" },
+      { t: "4. बेसिक से एडवांस हेयर कटिंग", d: "लेयर, स्टेप, बॉब और फेदर कट का सही सेक्शन।", s: "अध्याय 4: हेयर कटिंग से पहले बालों को चार बराबर भागों में बाँटें। गीले बालों पर 45 और 90 डिग्री एंगल से लेयर कट करने पर परफेक्ट शेप आती है।" },
+      { t: "5. केराटिन, स्मूथनिंग और हेयर स्पा", d: "केमिकल बैलेंस, आयरनिंग तापमान और हेयर रिपेयर।", s: "अध्याय 5: स्मूथनिंग और केराटिन में क्रीम को जड़ों से आधा इंच दूर रखें। आयरनिंग का तापमान बालों की मोटाई के हिसाब से 180 से 210 डिग्री रखें।" },
+      { t: "6. HD और एयरब्रश ब्राइडल मेकअप", d: "प्राइमर, कलर करेक्शन, बेस ब्लेंडिंग और आई मेकअप।", s: "अध्याय 6: ब्राइडल मेकअप को 12 घंटे टिकाने के लिए पहले स्किन प्रेप करें, डार्क सर्कल पर ऑरेंज करेक्टर लगाएं और वॉटरप्रूफ सेटिंग स्प्रे से लॉक करें।" },
+      { t: "7. नेल आर्ट, मेहंदी और साड़ी ड्रेपिंग", d: "ब्राइडल पैकेज में सबसे ज़्यादा मुनाफ़ा देने वाले स्किल्स।", s: "अध्याय 7: जेल नेल एक्सटेंशन और परफेक्ट साड़ी ड्रेपिंग सीखकर आप हर ब्राइडल पैकेज में 3 से 5 हज़ार रुपये अतिरिक्त कमा सकते हैं।" },
+      { t: "8. Gents हेयर स्टाइलिंग और बियर्ड ग्रूमिंग", d: "फेड कट, बियर्ड शेपिंग, डी-टैन और हेयर कलर।", s: "अध्याय 8: पुरुषों के सैलून में ज़ीरो फेड हेयरकट, बियर्ड लाइन-अप और चारकोल डी-टैन की सबसे ज़्यादा माँग रहती है।" },
+      { t: "9. सैलून जॉब और इंटरव्यू तैयारी", d: "बड़े सैलून और अकादमी में नौकरी पाने के नियम।", s: "अध्याय 9: किसी भी बड़े ब्रांडेड सैलून में नौकरी पाने के लिए अपना पोर्टफोलियो बनाएं, साफ-सुथरी ड्रेस पहनें और डेमो टेस्ट में हाइजीन का पूरा ध्यान रखें।" },
+      { t: "10. कम बजट में अपना सैलून कैसे खोलें", d: "मशीनरी, लाइसेंस, स्टाफ और सोशल मीडिया मार्केटिंग।", s: "अध्याय 10: अपना सैलून खोलने के लिए पहले 2 चेयर, एक स्टीमर, वैक्स हीटर और ओरिजिनल ब्रांड्स से शुरुआत करें और Instagram पर रोज़ रील डालें।" }
+    ],
+    rates: [
+      { t: "👰 HD ब्राइडल मेकअप पैकेज", d: "मेकअप + हेयरस्टाइल + ड्रेपिंग + नेल्स", p: "असली रेट: ₹6,000 – ₹18,000", s: "HD ब्राइडल मेकअप का असली बाज़ार रेट 6 हज़ार से 18 हज़ार रुपये के बीच होता है। नकली लोकल मेकअप से बचें।" },
+      { t: "💇‍♀️ हेयर स्मूथनिंग / केराटिन", d: "शोल्डर से वेस्ट लेंथ तक ओरिजिनल क्रीम", p: "असली रेट: ₹2,500 – ₹5,500", s: "हेयर स्मूथनिंग या केराटिन का असली खर्च 2500 से 5500 रुपये होता है। हमेशा सीलबंद ओरिजिनल ब्रांड क्रीम ही लगवाएं।" },
+      { t: "✨ गोल्ड / O3+ ब्राइडल फेशियल", d: "डीप क्लींजिंग + मसाज + ग्लो मास्क", p: "असली रेट: ₹800 – ₹2,200", s: "प्रोफेशनल O3 प्लस या गोल्ड फेशियल का असली रेट 800 से 2200 रुपये है। सिंगल-यूज़ किट अपने सामने खुलवाएं।" },
+      { t: "🧔 Gents हेयरकट + बियर्ड + डी-टैन", d: "स्टाइलिंग + शेपिंग + फेस क्लीनअप", p: "असली रेट: ₹250 – ₹600", s: "Gents सैलून में हेयरकट, बियर्ड सेटिंग और डी-टैन का असली रेट 250 से 600 रुपये के बीच है।" }
+    ],
+    mall: [
+      { t: "💄 MAC & Lakmé ब्राइडल मेकअप किट", d: "ओरिजिनल वॉटरप्रूफ फाउंडेशन व पैलेट", q: "MAC Lakme bridal makeup kit original" },
+      { t: "🔥 Philips & Dyson हेयर स्ट्रेटनर/ड्रायर", d: "प्रोफेशनल सैलून ग्रेड हीट प्रोटेक्शन", q: "Philips professional hair straightener dryer" },
+      { t: "🧴 L'Oréal & Schwarzkopf केराटिन सीरम", d: "सैलून स्मूथनिंग शैंपू व मास्क", q: "Loreal Professionnel keratin shampoo serum" },
+      { t: "✨ O3+ ब्राइडल ग्लो फेशियल किट", d: "सिंगल-यूज़ प्रोफेशनल सैलून पैक", q: "O3 plus bridal facial kit original" },
+      { t: "✂️ Wahl & Philips प्रोफेशनल ट्रिमर", d: "Gents सैलून बियर्ड व हेयर क्लिपर", q: "Wahl professional hair clipper trimmer" },
+      { t: "♨️ सैलून फेशियल स्टीमर व वैक्स हीटर", d: "नया पार्लर खोलने की पूरी मशीनरी", q: "Professional facial steamer wax heater salon" }
+    ]
+  },
+  pa: {
+    speechCode: "pa-IN",
+    ticker: "👑 StyleVerse World Academy LIVE • Unisex ਸੈਲੂਨ, ਬ੍ਰਾਈਡਲ ਮੇਕਅੱਪ, ਬਿਊਟੀਸ਼ੀਅਨ ਕੋਰਸ ਅਤੇ ਗਲੋਬਲ ਬ੍ਰਾਂਡਸ ਸਟੋਰ • ਹਰ ਸਰਵਿਸ ਦਾ ਅਸਲੀ ਰੇਟ ਅਤੇ ਓਰੀਜਨਲ ਪ੍ਰੋਡਕਟਸ • ",
+    subTitle: "Unisex ਸੈਲੂਨ, ਬ੍ਰਾਈਡਲ ਬਿਊਟੀ ਅਕੈਡਮੀ ਅਤੇ ਵਰਲਡ ਨੰਬਰ-1 ਬ੍ਰਾਂਡਸ ਸਟੋਰ",
+    langBtn: "🌐 ਭਾਸ਼ਾ: ਪੰਜਾਬੀ",
+    voiceOn: "🔊 ਆਵਾਜ਼: ਚਾਲੂ",
+    voiceOff: "🔇 ਆਵਾਜ਼: ਬੰਦ",
+    verifiedBadge: "🔒 ਆਫ਼ੀਸ਼ੀਅਲ ਵੈਰੀਫਾਈਡ ਸਟੋਰ",
+    searchPh: "ਹੇਅਰਕੱਟ, ਬ੍ਰਾਈਡਲ, ਫੇਸ਼ੀਅਲ ਜਾਂ ਕੋਰਸ ਪੁੱਛੋ...",
+    searchBtn: "ਖੋਜੋ",
+    bookTitle: "👑 ਆਨਲਾਈਨ ਬਿਊਟੀ ਕਲਾਸ ਤੇ ਸੈਲੂਨ ਅਪਾਇੰਟਮੈਂਟ",
+    bookDesc: "ਸਿੱਧਾ ਮਾਸਟਰ ਬਿਊਟੀ ਐਕਸਪਰਟ ਤੋਂ ਟ੍ਰੇਨਿੰਗ ਜਾਂ ਬ੍ਰਾਈਡਲ ਬੁਕਿੰਗ ਕਰੋ",
+    bookBtn: "ਬੁੱਕ ਕਰੋ ₹199",
+    liveTag: "⚡ 0.01s LIVE • ਬੋਲਣ ਵਾਲਾ ਬਿਊਟੀ ਤੇ ਸੈਲੂਨ ਕੋਚ",
+    welcome: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! StyleVerse World Academy ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ। ਹੇਠਾਂ ਕਿਸੇ ਵੀ ਕੋਰਸ ਚੈਪਟਰ, ਸੈਲੂਨ ਰੇਟ ਕਾਰਡ ਜਾਂ ਬ੍ਰਾਂਡਡ ਪ੍ਰੋਡਕਟ 'ਤੇ ਟੈਪ ਕਰੋ—ਮੈਂ ਜ਼ੀਰੋ ਤੋਂ ਪ੍ਰੋਫੈਸ਼ਨਲ ਬਿਊਟੀਸ਼ੀਅਨ ਬਣਨ, ਸੈਲੂਨ ਖੋਲ੍ਹਣ ਅਤੇ ਅਸਲੀ ਬ੍ਰਾਂਡਸ ਦੀ ਪੂਰੀ ਜਾਣਕਾਰੀ ਬੋਲ ਕੇ ਦੱਸਾਂਗਾ।",
+    speakBtn: "🔊 ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਸੁਣੋ",
+    stopBtn: "⏹️ ਆਵਾਜ਼ ਰੋਕੋ",
+    videoBtn: "▶️ AI ਬਿਊਟੀ ਵੀਡੀਓ ਦੇਖੋ",
+    titleCourse: "🎓 Zero ਤੋਂ Pro ਬਿਊਟੀਸ਼ੀਅਨ ਤੇ ਸੈਲੂਨ ਕੋਰਸ (10 ਚੈਪਟਰ)",
+    titleRates: "✂️ ਸੈਲੂਨ ਤੇ ਪਾਰਲਰ ਦੇ ਅਸਲੀ ਰੇਟ ਕਾਰਡ (ਠੱਗੀ ਤੋਂ ਬਚੋ)",
+    titleMall: "🛍️ ਵਰਲਡ ਨੰਬਰ-1 ਸੈਲੂਨ ਤੇ ਬਿਊਟੀ ਬ੍ਰਾਂਡਸ ਮਾਲ (Ladies & Gents)",
+    shareHeading: "ਆਪਣੇ ਦੋਸਤਾਂ, ਭੈਣਾਂ ਅਤੇ ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ ਇਹ ਫ੍ਰੀ ਐਪ ਭੇਜੋ",
+    shareBtn: "📲 WhatsApp 'ਤੇ ਸ਼ੇਅਰ ਕਰੋ",
+    footerNote: "StyleVerse World Academy • Official Verified Partner Store • Global & India",
+    navHome: "ਹੋਮ ਕੋਚ",
+    navCourse: "ਬਿਊਟੀ ਕੋਰਸ",
+    navRates: "ਅਸਲੀ ਰੇਟ",
+    navMall: "ਬ੍ਰਾਂਡ ਮਾਲ",
+    courses: [
+      { t: "1. ਜ਼ੀਰੋ (Zero) ਤੋਂ ਸ਼ੁਰੂਆਤ ਤੇ ਸਕਿਨ ਟਾਈਪ", d: "ਆਇਲੀ, ਡ੍ਰਾਈ ਅਤੇ ਸੈਂਸਿਟਿਵ ਸਕਿਨ ਦੀ ਪਛਾਣ ਕਰਨਾ।", s: "ਅਧਿਆਇ 1: ਕਿਸੇ ਵੀ ਬਿਊਟੀ ਟ੍ਰੀਟਮੈਂਟ ਤੋਂ ਪਹਿਲਾਂ ਗਾਹਕ ਦੀ ਸਕਿਨ ਟਾਈਪ ਪਛਾਣਨਾ ਸਭ ਤੋਂ ਜ਼ਰੂਰੀ ਹੈ। ਆਇਲੀ ਸਕਿਨ 'ਤੇ ਜੈੱਲ-ਬੇਸਡ ਅਤੇ ਡ੍ਰਾਈ ਸਕਿਨ 'ਤੇ ਕਰੀਮ-ਬੇਸਡ ਪ੍ਰੋਡਕਟ ਲਗਾਓ।" },
+      { t: "2. ਥ੍ਰੈਡਿੰਗ, ਵੈਕਸਿੰਗ ਅਤੇ ਕਲੀਨਅੱਪ", d: "ਹਾਈਜੀਨ, ਸਹੀ ਐਂਗਲ ਅਤੇ ਬਿਨਾਂ ਦਰਦ ਵੈਕਸਿੰਗ ਤਕਨੀਕ।", s: "ਅਧਿਆਇ 2: ਆਈਬ੍ਰੋ ਥ੍ਰੈਡਿੰਗ ਵਿੱਚ ਚਿਹਰੇ ਦੇ ਆਕਾਰ ਅਨੁਸਾਰ ਆਰਕ ਬਣਾਓ। ਰੀਕਾ ਵੈਕਸ ਹਮੇਸ਼ਾ ਵਾਲਾਂ ਦੀ ਦਿਸ਼ਾ ਵਿੱਚ ਲਗਾਓ ਅਤੇ ਉਲਟੀ ਦਿਸ਼ਾ ਵਿੱਚ ਸਟ੍ਰਿਪ ਖਿੱਚੋ।" },
+      { t: "3. ਪ੍ਰੋਫੈਸ਼ਨਲ ਫੇਸ਼ੀਅਲ ਤੇ ਬਲੀਚ ਸਟੈੱਪਸ", d: "ਕਲੀਨਜ਼ਿੰਗ, ਸਕ੍ਰੱਬ, ਸਟੀਮ, ਮਸਾਜ ਪੁਆਇੰਟਸ ਅਤੇ ਪੈਕ।", s: "ਅਧਿਆਇ 3: ਪ੍ਰੋਫੈਸ਼ਨਲ ਫੇਸ਼ੀਅਲ ਵਿੱਚ 15 ਮਿੰਟ ਉੱਪਰ ਦੀ ਦਿਸ਼ਾ ਵਿੱਚ ਪ੍ਰੈਸ਼ਰ ਪੁਆਇੰਟਸ ਮਸਾਜ ਕਰੋ। ਇਸ ਨਾਲ ਚਿਹਰੇ 'ਤੇ ਤੁਰੰਤ ਕੁਦਰਤੀ ਗਲੋ ਆਉਂਦਾ ਹੈ।" },
+      { t: "4. ਬੇਸਿਕ ਤੋਂ ਐਡਵਾਂਸ ਹੇਅਰ ਕਟਿੰਗ", d: "ਲੇਅਰ, ਸਟੈੱਪ, ਬੌਬ ਅਤੇ ਫੈਦਰ ਕੱਟ ਦਾ ਸਹੀ ਸੈਕਸ਼ਨ।", s: "ਅਧਿਆਇ 4: ਹੇਅਰ ਕਟਿੰਗ ਤੋਂ ਪਹਿਲਾਂ ਵਾਲਾਂ ਨੂੰ ਚਾਰ ਬਰਾਬਰ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡੋ। ਗਿੱਲੇ ਵਾਲਾਂ 'ਤੇ 45 ਅਤੇ 90 ਡਿਗਰੀ ਐਂਗਲ ਨਾਲ ਲੇਅਰ ਕੱਟ ਕਰਨ 'ਤੇ ਪਰਫੈਕਟ ਸ਼ੇਪ ਆਉਂਦੀ ਹੈ।" },
+      { t: "5. ਕੇਰਾਟਿਨ, ਸਮੂਥਨਿੰਗ ਅਤੇ ਹੇਅਰ ਸਪਾ", d: "ਕੈਮੀਕਲ ਬੈਲੇਂਸ, ਆਇਰਨਿੰਗ ਤਾਪਮਾਨ ਅਤੇ ਹੇਅਰ ਰਿਪੇਅਰ।", s: "ਅਧਿਆਇ 5: ਸਮੂਥਨਿੰਗ ਅਤੇ ਕੇਰਾਟਿਨ ਵਿੱਚ ਕਰੀਮ ਨੂੰ ਜੜ੍ਹਾਂ ਤੋਂ ਅੱਧਾ ਇੰਚ ਦੂਰ ਰੱਖੋ। ਆਇਰਨਿੰਗ ਦਾ ਤਾਪਮਾਨ ਵਾਲਾਂ ਦੀ ਮੋਟਾਈ ਮੁਤਾਬਕ 180 ਤੋਂ 210 ਡਿਗਰੀ ਰੱਖੋ।" },
+      { t: "6. HD ਅਤੇ ਏਅਰਬ੍ਰਸ਼ ਬ੍ਰਾਈਡਲ ਮੇਕਅੱਪ", d: "ਪ੍ਰਾਈਮਰ, ਕਲਰ ਕਰੈਕਸ਼ਨ, ਬੇਸ ਬਲੈਂਡਿੰਗ ਅਤੇ ਆਈ ਮੇਕਅੱਪ।", s: "ਅਧਿਆਇ 6: ਬ੍ਰਾਈਡਲ ਮੇਕਅੱਪ ਨੂੰ 12 ਘੰਟੇ ਟਿਕਾਉਣ ਲਈ ਪਹਿਲਾਂ ਸਕਿਨ ਪ੍ਰੈਪ ਕਰੋ, ਡਾਰਕ ਸਰਕਲ 'ਤੇ ਔਰੇਂਜ ਕਰੈਕਟਰ ਲਗਾਓ ਅਤੇ ਵਾਟਰਪਰੂਫ਼ ਸੈਟਿੰਗ ਸਪ੍ਰੇ ਨਾਲ ਲੌਕ ਕਰੋ।" },
+      { t: "7. ਨੇਲ ਆਰਟ, ਮਹਿੰਦੀ ਅਤੇ ਸਾੜੀ ਡ੍ਰੈਪਿੰਗ", d: "ਬ੍ਰਾਈਡਲ ਪੈਕੇਜ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਮੁਨਾਫ਼ਾ ਦੇਣ ਵਾਲੇ ਸਕਿੱਲ।", s: "ਅਧਿਆਇ 7: ਜੈੱਲ ਨੇਲ ਐਕਸਟੈਂਸ਼ਨ ਅਤੇ ਪਰਫੈਕਟ ਸਾੜੀ ਡ੍ਰੈਪਿੰਗ ਸਿੱਖ ਕੇ ਤੁਸੀਂ ਹਰ ਬ੍ਰਾਈਡਲ ਪੈਕੇਜ ਵਿੱਚ 3 ਤੋਂ 5 ਹਜ਼ਾਰ ਰੁਪਏ ਵਾਧੂ ਕਮਾ ਸਕਦੇ ਹੋ।" },
+      { t: "8. Gents ਹੇਅਰ ਸਟਾਈਲਿੰਗ ਤੇ ਬੀਅਰਡ ਗਰੂਮਿੰਗ", d: "ਫੇਡ ਕੱਟ, ਬੀਅਰਡ ਸ਼ੇਪਿੰਗ, ਡੀ-ਟੈਨ ਅਤੇ ਹੇਅਰ ਕਲਰ।", s: "ਅਧਿਆਇ 8: ਪੁਰਸ਼ਾਂ ਦੇ ਸੈਲੂਨ ਵਿੱਚ ਜ਼ੀਰੋ ਫੇਡ ਹੇਅਰਕੱਟ, ਬੀਅਰਡ ਲਾਈਨ-ਅੱਪ ਅਤੇ ਚਾਰਕੋਲ ਡੀ-ਟੈਨ ਦੀ ਸਭ ਤੋਂ ਵੱਧ ਮੰਗ ਰਹਿੰਦੀ ਹੈ।" },
+      { t: "9. ਸੈਲੂਨ ਜੌਬ ਅਤੇ ਇੰਟਰਵਿਊ ਤਿਆਰੀ", d: "ਵੱਡੇ ਸੈਲੂਨ ਅਤੇ ਅਕੈਡਮੀ ਵਿੱਚ ਨੌਕਰੀ ਪਾਉਣ ਦੇ ਨਿਯਮ।", s: "ਅਧਿਆਇ 9: ਕਿਸੇ ਵੀ ਵੱਡੇ ਬ੍ਰਾਂਡਡ ਸੈਲੂਨ ਵਿੱਚ ਨੌਕਰੀ ਪਾਉਣ ਲਈ ਆਪਣਾ ਪੋਰਟਫੋਲੀਓ ਬਣਾਓ, ਸਾਫ਼-ਸੁਥਰੀ ਡ੍ਰੈੱਸ ਪਾਓ ਅਤੇ ਡੈਮੋ ਟੈਸਟ ਵਿੱਚ ਹਾਈਜੀਨ ਦਾ ਪੂਰਾ ਧਿਆਨ ਰੱਖੋ।" },
+      { t: "10. ਘੱਟ ਬਜਟ ਵਿੱਚ ਆਪਣਾ ਸੈਲੂਨ ਕਿਵੇਂ ਖੋਲ੍ਹੀਏ", d: "ਮਸ਼ੀਨਰੀ, ਲਾਇਸੈਂਸ, ਸਟਾਫ਼ ਅਤੇ ਸੋਸ਼ਲ ਮੀਡੀਆ ਮਾਰਕੀਟਿੰਗ।", s: "ਅਧਿਆਇ 10: ਆਪਣਾ ਸੈਲੂਨ ਖੋਲ੍ਹਣ ਲਈ ਪਹਿਲਾਂ 2 ਚੇਅਰ, ਇੱਕ ਸਟੀਮਰ, ਵੈਕਸ ਹੀਟਰ ਅਤੇ ਓਰੀਜਨਲ ਬ੍ਰਾਂਡਸ ਨਾਲ ਸ਼ੁਰੂਆਤ ਕਰੋ ਅਤੇ Instagram 'ਤੇ ਰੋਜ਼ ਰੀਲ ਪਾਓ।" }
+    ],
+    rates: [
+      { t: "👰 HD ਬ੍ਰਾਈਡਲ ਮੇਕਅੱਪ ਪੈਕੇਜ", d: "ਮੇਕਅੱਪ + ਹੇਅਰਸਟਾਈਲ + ਡ੍ਰੈਪਿੰਗ + ਨੇਲਜ਼", p: "ਅਸਲੀ ਰੇਟ: ₹6,000 – ₹18,000", s: "HD ਬ੍ਰਾਈਡਲ ਮੇਕਅੱਪ ਦਾ ਅਸਲੀ ਬਾਜ਼ਾਰ ਰੇਟ 6 ਹਜ਼ਾਰ ਤੋਂ 18 ਹਜ਼ਾਰ ਰੁਪਏ ਦੇ ਵਿਚਕਾਰ ਹੁੰਦਾ ਹੈ। ਨਕਲੀ ਲੋਕਲ ਮੇਕਅੱਪ ਤੋਂ ਬਚੋ।" },
+      { t: "💇‍♀️ ਹੇਅਰ ਸਮੂਥਨਿੰਗ / ਕੇਰਾਟਿਨ", d: "ਸ਼ੋਲਡਰ ਤੋਂ ਵੇਸਟ ਲੈਂਥ ਤੱਕ ਓਰੀਜਨਲ ਕਰੀਮ", p: "ਅਸਲੀ ਰੇਟ: ₹2,500 – ₹5,500", s: "ਹੇਅਰ ਸਮੂਥਨਿੰਗ ਜਾਂ ਕੇਰਾਟਿਨ ਦਾ ਅਸਲੀ ਖਰਚ 2500 ਤੋਂ 5500 ਰੁਪਏ ਹੁੰਦਾ ਹੈ। ਹਮੇਸ਼ਾ ਸੀਲਬੰਦ ਓਰੀਜਨਲ ਬ੍ਰਾਂਡ ਕਰੀਮ ਹੀ ਲਗਵਾਓ।" },
+      { t: "✨ ਗੋਲਡ / O3+ ਬ੍ਰਾਈਡਲ ਫੇਸ਼ੀਅਲ", d: "ਡੀਪ ਕਲੀਨਜ਼ਿੰਗ + ਮਸਾਜ + ਗਲੋ ਮਾਸਕ", p: "ਅਸਲੀ ਰੇਟ: ₹800 – ₹2,200", s: "ਪ੍ਰੋਫੈਸ਼ਨਲ O3 ਪਲੱਸ ਜਾਂ ਗੋਲਡ ਫੇਸ਼ੀਅਲ ਦਾ ਅਸਲੀ ਰੇਟ 800 ਤੋਂ 2200 ਰੁਪਏ ਹੈ। ਸਿੰਗਲ-ਯੂਜ਼ ਕਿੱਟ ਆਪਣੇ ਸਾਹਮਣੇ ਖੁਲ੍ਹਵਾਓ।" },
+      { t: "🧔 Gents ਹੇਅਰਕੱਟ + ਬੀਅਰਡ + ਡੀ-ਟੈਨ", d: "ਸਟਾਈਲਿੰਗ + ਸ਼ੇਪਿੰਗ + ਫੇਸ ਕਲੀਨਅੱਪ", p: "ਅਸਲੀ ਰੇਟ: ₹250 – ₹600", s: "Gents ਸੈਲੂਨ ਵਿੱਚ ਹੇਅਰਕੱਟ, ਬੀਅਰਡ ਸੈਟਿੰਗ ਅਤੇ ਡੀ-ਟੈਨ ਦਾ ਅਸਲੀ ਰੇਟ 250 ਤੋਂ 600 ਰੁਪਏ ਦੇ ਵਿਚਕਾਰ ਹੈ।" }
+    ],
+    mall: [
+      { t: "💄 MAC & Lakmé ਬ੍ਰਾਈਡਲ ਮੇਕਅੱਪ ਕਿੱਟ", d: "ਓਰੀਜਨਲ ਵਾਟਰਪਰੂਫ਼ ਫਾਊਂਡੇਸ਼ਨ ਤੇ ਪੈਲੇਟ", q: "MAC Lakme bridal makeup kit original" },
+      { t: "🔥 Philips & Dyson ਹੇਅਰ ਸਟ੍ਰੇਟਨਰ/ਡ੍ਰਾਇਰ", d: "ਪ੍ਰੋਫੈਸ਼ਨਲ ਸੈਲੂਨ ਗ੍ਰੇਡ ਹੀਟ ਪ੍ਰੋਟੈਕਸ਼ਨ", q: "Philips professional hair straightener dryer" },
+      { t: "🧴 L'Oréal & Schwarzkopf ਕੇਰਾਟਿਨ ਸੀਰਮ", d: "ਸੈਲੂਨ ਸਮੂਥਨਿੰਗ ਸ਼ੈਂਪੂ ਤੇ ਮਾਸਕ", q: "Loreal Professionnel keratin shampoo serum" },
+      { t: "✨ O3+ ਬ੍ਰਾਈਡਲ ਗਲੋ ਫੇਸ਼ੀਅਲ ਕਿੱਟ", d: "ਸਿੰਗਲ-ਯੂਜ਼ ਪ੍ਰੋਫੈਸ਼ਨਲ ਸੈਲੂਨ ਪੈਕ", q: "O3 plus bridal facial kit original" },
+      { t: "✂️ Wahl & Philips ਪ੍ਰੋਫੈਸ਼ਨਲ ਟ੍ਰਿਮਰ", d: "Gents ਸੈਲੂਨ ਬੀਅਰਡ ਤੇ ਹੇਅਰ ਕਲਿੱਪਰ", q: "Wahl professional hair clipper trimmer" },
+      { t: "♨️ ਸੈਲੂਨ ਫੇਸ਼ੀਅਲ ਸਟੀਮਰ ਤੇ ਵੈਕਸ ਹੀਟਰ", d: "ਨਵਾਂ ਪਾਰਲਰ ਖੋਲ੍ਹਣ ਦੀ ਪੂਰੀ ਮਸ਼ੀਨਰੀ", q: "Professional facial steamer wax heater salon" }
+    ]
+  },
+  en: {
+    speechCode: "en-IN",
+    ticker: "👑 StyleVerse World Academy LIVE • Unisex Salon, Bridal Makeup, Beautician Course & Global Brands Store • Verified Service Rates & Authentic Products • ",
+    subTitle: "Unisex Salon, Bridal Beauty Academy & World #1 Brands Store",
+    langBtn: "🌐 Language: English",
+    voiceOn: "🔊 Voice: ON",
+    voiceOff: "🔇 Voice: OFF",
+    verifiedBadge: "🔒 Official Verified Store",
+    searchPh: "Ask haircut, bridal, facial or course...",
+    searchBtn: "Search",
+    bookTitle: "👑 Online Beauty Class & Salon Appointment",
+    bookDesc: "Book live training or bridal makeover with Master Beauty Expert",
+    bookBtn: "Book ₹199 / $5",
+    liveTag: "⚡ 0.01s LIVE • Talking Beauty & Salon Coach",
+    welcome: "Welcome to StyleVerse World Academy! Tap any course chapter, verified salon rate card, or global beauty brand below—I will guide you step-by-step from zero to a certified professional beautician and salon owner.",
+    speakBtn: "🔊 Listen Loudly",
+    stopBtn: "⏹️ Stop Voice",
+    videoBtn: "▶️ Watch AI Beauty Videos",
+    titleCourse: "🎓 Zero to Pro Beautician & Salon Course (10 Chapters)",
+    titleRates: "✂️ Verified Salon & Parlour Rate Card (Anti-Fraud)",
+    titleMall: "🛍️ World #1 Salon & Beauty Brands Mall (Ladies & Gents)",
+    shareHeading: "Share this free Beauty & Salon Academy App with friends & students",
+    shareBtn: "📲 Share on WhatsApp",
+    footerNote: "StyleVerse World Academy • Official Verified Partner Store • Global & India",
+    navHome: "Home Coach",
+    navCourse: "Beauty Course",
+    navRates: "True Rates",
+    navMall: "Brand Mall",
+    courses: [
+      { t: "1. Zero Basics & Skin Type Analysis", d: "Identify oily, dry, combination & sensitive skin.", s: "Chapter 1: Always analyze the client's skin type before any beauty treatment. Use gel-based products for oily skin and cream-based products for dry skin." },
+      { t: "2. Threading, Waxing & Cleanup", d: "Hygiene, exact brow arch & painless waxing technique.", s: "Chapter 2: Shape eyebrow arches according to face geometry. Apply Rica wax in the direction of hair growth and pull strips in the opposite direction." },
+      { t: "3. Professional Facial & Bleach Steps", d: "Cleansing, scrub, steam, massage pressure points & mask.", s: "Chapter 3: Perform a 15-minute upward pressure-point massage during facials to boost blood circulation and instant natural glow." },
+      { t: "4. Basic to Advanced Hair Cutting", d: "Layer, step, bob & feather cut sectioning angles.", s: "Chapter 4: Divide hair into four clean sections before cutting. Cutting wet hair at 45 and 90 degree angles gives crisp salon-grade layers." },
+      { t: "5. Keratin, Smoothening & Hair Spa", d: "Chemical balance, ironing temperature & bond repair.", s: "Chapter 5: Keep smoothening and keratin cream half an inch away from the scalp. Set flat-iron temperature between 180 and 210 degrees based on hair thickness." },
+      { t: "6. HD & Airbrush Bridal Makeup", d: "Primer, color correction, base blending & eye makeup.", s: "Chapter 6: Prep skin thoroughly, neutralize dark circles with orange corrector, and lock HD bridal makeup with waterproof setting spray for 12-hour hold." },
+      { t: "7. Nail Art, Mehndi & Saree Draping", d: "High-margin add-on skills for every bridal package.", s: "Chapter 7: Mastering gel nail extensions and flawless saree draping helps you earn an extra 3,000 to 5,000 rupees per bridal booking." },
+      { t: "8. Gents Hair Styling & Beard Grooming", d: "Zero fade cut, beard line-up, de-tan & hair color.", s: "Chapter 8: Zero fade haircuts, sharp beard line-ups, and charcoal de-tan treatments are the highest-demand services in gents salons." },
+      { t: "9. Salon Job & Interview Preparation", d: "How to get hired in top salons and beauty academies.", s: "Chapter 9: Build a before-and-after photo portfolio, wear neat grooming attire, and maintain strict hygiene during your live salon demo test." },
+      { t: "10. Open Your Own Salon on Low Budget", d: "Equipment, licensing, staff & Instagram Reels growth.", s: "Chapter 10: Start your own studio with 2 styling chairs, a steamer, wax heater, and authentic brands, and post daily transformation reels on Instagram." }
+    ],
+    rates: [
+      { t: "👰 HD Bridal Makeup Package", d: "Makeup + Hairstyle + Draping + Nails", p: "True Rate: ₹6,000 – ₹18,000", s: "The fair market rate for HD bridal makeup is between 6,000 and 18,000 rupees. Always insist on authentic sealed cosmetics." },
+      { t: "💇‍♀️ Hair Smoothening / Keratin", d: "Shoulder to waist length with original cream", p: "True Rate: ₹2,500 – ₹5,500", s: "Authentic hair smoothening or keratin costs between 2,500 and 5,500 rupees. Ensure sealed original brand creams are used." },
+      { t: "✨ Gold / O3+ Bridal Facial", d: "Deep cleansing + massage + glow mask", p: "True Rate: ₹800 – ₹2,200", s: "A genuine O3 Plus or Gold facial costs 800 to 2,200 rupees. Ask the therapist to open a fresh single-use kit in front of you." },
+      { t: "🧔 Gents Haircut + Beard + De-Tan", d: "Styling + shaping + face cleanup", p: "True Rate: ₹250 – ₹600", s: "In a gents salon, a haircut, beard styling, and de-tan cleanup fairly costs between 250 and 600 rupees." }
+    ],
+    mall: [
+      { t: "💄 MAC & Lakmé Bridal Makeup Kit", d: "Original waterproof foundation & palette", q: "MAC Lakme bridal makeup kit original" },
+      { t: "🔥 Philips & Dyson Hair Straightener/Dryer", d: "Professional salon-grade heat protection", q: "Philips professional hair straightener dryer" },
+      { t: "🧴 L'Oréal & Schwarzkopf Keratin Serum", d: "Salon smoothening shampoo & mask", q: "Loreal Professionnel keratin shampoo serum" },
+      { t: "✨ O3+ Bridal Glow Facial Kit", d: "Single-use professional salon pack", q: "O3 plus bridal facial kit original" },
+      { t: "✂️ Wahl & Philips Professional Trimmer", d: "Gents salon beard & hair clipper", q: "Wahl professional hair clipper trimmer" },
+      { t: "♨️ Salon Facial Steamer & Wax Heater", d: "Complete equipment for new parlour", q: "Professional facial steamer wax heater salon" }
+    ]
+  }
+};
+
+function renderApp(keepMessage) {
+  const d = DATA[curLang];
+  document.documentElement.lang = curLang;
+  document.getElementById("tickerTrack").textContent = d.ticker + d.ticker;
+  document.getElementById("subTitle").textContent = d.subTitle;
+  document.getElementById("langBtn").textContent = d.langBtn;
+  document.getElementById("voiceToggleBtn").textContent = voiceOn ? d.voiceOn : d.voiceOff;
+  document.getElementById("voiceToggleBtn").className = "pill-btn" + (voiceOn ? " active-voice" : "");
+  document.getElementById("verifiedBadge").textContent = d.verifiedBadge;
+  document.getElementById("searchInput").placeholder = d.searchPh;
+  document.getElementById("searchBtn").textContent = d.searchBtn;
+  document.getElementById("bookTitle").textContent = d.bookTitle;
+  document.getElementById("bookDesc").textContent = d.bookDesc;
+  document.getElementById("bookBtn").textContent = d.bookBtn;
+  document.getElementById("liveTag").textContent = d.liveTag;
+  document.getElementById("speakBtn").textContent = d.speakBtn;
+  document.getElementById("stopBtn").textContent = d.stopBtn;
+  document.getElementById("videoBtn").textContent = d.videoBtn;
+  document.getElementById("titleCourse").textContent = d.titleCourse;
+  document.getElementById("titleRates").textContent = d.titleRates;
+  document.getElementById("titleMall").textContent = d.titleMall;
+  document.getElementById("shareHeading").textContent = d.shareHeading;
+  document.getElementById("shareBtn").textContent = d.shareBtn;
+  document.getElementById("footerNote").textContent = d.footerNote;
+  document.getElementById("navHome").textContent = d.navHome;
+  document.getElementById("navCourse").textContent = d.navCourse;
+  document.getElementById("navRates").textContent = d.navRates;
+  document.getElementById("navMall").textContent = d.navMall;
+
+  if (!keepMessage) {
+    lastSpokenText = d.welcome;
+    document.getElementById("coachText").textContent = d.welcome;
+  }
+
+  const gc = document.getElementById("gridCourse");
+  gc.innerHTML = "";
+  d.courses.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `<h4>${item.t}</h4><p>${item.d}</p>`;
+    div.onclick = () => showAndSpeak(item.s);
+    gc.appendChild(div);
+  });
+
+  const gr = document.getElementById("gridRates");
+  gr.innerHTML = "";
+  d.rates.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `<h4>${item.t}</h4><p>${item.d}</p><span class="price-tag">${item.p}</span>`;
+    div.onclick = () => showAndSpeak(item.s);
+    gr.appendChild(div);
+  });
+
+  const gm = document.getElementById("gridMall");
+  gm.innerHTML = "";
+  d.mall.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "card";
+    const buyLabel = curLang === "pa" ? "🛒 Amazon 'ਤੇ ਖਰੀਦੋ" : (curLang === "en" ? "🛒 Buy on Amazon" : "🛒 Amazon पर खरीदें");
+    div.innerHTML = `<h4>${item.t}</h4><p>${item.d}</p><span class="buy-tag">${buyLabel}</span>`;
+    div.onclick = () => {
+      const msg = curLang === "pa" ? `${item.t} — ਓਰੀਜਨਲ ਬ੍ਰਾਂਡ ਖਰੀਦਣ ਲਈ Amazon ਸਟੋਰ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ।` :
+                  (curLang === "en" ? `Opening verified Amazon store for ${item.t}.` : `${item.t} — ओरिजिनल ब्रांड खरीदने के लिए Amazon स्टोर खुल रहा है।`);
+      showAndSpeak(msg);
+      setTimeout(() => {
+        window.open("https://www.amazon.in/s?k=" + encodeURIComponent(item.q) + "&tag=" + encodeURIComponent(LOCKED_TAG), "_blank");
+      }, 600);
+    };
+    gm.appendChild(div);
+  });
+}
+
+function showAndSpeak(txt) {
+  lastSpokenText = txt;
+  document.getElementById("coachText").textContent = txt;
+  speakText(txt);
+}
+
+function speakCurrent() {
+  speakText(lastSpokenText || DATA[curLang].welcome);
+}
+
+function speakText(txt) {
+  if (!voiceOn || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = DATA[curLang].speechCode;
+  u.rate = 0.96;
+  u.pitch = 1.05;
+  const voices = window.speechSynthesis.getVoices();
+  const match = voices.find(v => v.lang.toLowerCase().includes(curLang === "pa" ? "pa" : (curLang === "en" ? "en" : "hi")));
+  if (match) u.voice = match;
+  window.speechSynthesis.speak(u);
+}
+
+function stopSpeech() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+function cycleLang() {
+  curLang = curLang === "hi" ? "pa" : (curLang === "pa" ? "en" : "hi");
+  renderApp(false);
+  speakText(DATA[curLang].welcome);
+}
+
+function toggleVoice() {
+  voiceOn = !voiceOn;
+  if (!voiceOn) stopSpeech();
+  renderApp(true);
+  if (voiceOn) speakCurrent();
+}
+
+function handleSearch() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  if (!q) return;
+  const d = DATA[curLang];
+  const all = [...d.courses, ...d.rates];
+  const found = all.find(x => x.t.toLowerCase().includes(q) || x.d.toLowerCase().includes(q) || x.s.toLowerCase().includes(q));
+  if (found) {
+    showAndSpeak(found.s);
+  } else {
+    const reply = curLang === "pa" ? `"${q}" ਬਾਰੇ ਜਾਣਕਾਰੀ: ਹਮੇਸ਼ਾ ਓਰੀਜਨਲ ਬ੍ਰਾਂਡਡ ਪ੍ਰੋਡਕਟ ਵਰਤੋ, ਸੈਲੂਨ ਰੇਟ ਪਹਿਲਾਂ ਚੈੱਕ ਕਰੋ ਅਤੇ ਹੇਠਾਂ ਦਿੱਤੇ ਕੋਰਸ ਚੈਪਟਰ ਦੇਖੋ।` :
+                  (curLang === "en" ? `Regarding "${q}": Always verify authentic sealed beauty products, check our verified salon rate card, and explore the 10-chapter course below.` :
+                  `"${q}" के बारे में सलाह: हमेशा सीलबंद ओरिजिनल ब्रांडेड प्रोडक्ट ही इस्तेमाल करें, ऊपर दिया असली सैलून रेट कार्ड जांचें और 10-चैप्टर कोर्स से सीखें।`);
+    showAndSpeak(reply);
+  }
+}
+
+function startMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    alert("Voice mic works in Chrome browser.");
+    return;
+  }
+  const rec = new SR();
+  rec.lang = DATA[curLang].speechCode;
+  rec.onresult = (e) => {
+    document.getElementById("searchInput").value = e.results[0][0].transcript;
+    handleSearch();
+  };
+  rec.start();
+}
+
+function bookSession() {
+  const msg = curLang === "pa" ? "ਆਨਲਾਈਨ ਬਿਊਟੀ ਕਲਾਸ ਜਾਂ ਬ੍ਰਾਈਡਲ ਸੈਲੂਨ ਅਪਾਇੰਟਮੈਂਟ (₹199) ਬੁੱਕ ਕਰਨ ਲਈ Google Pay UPI ਖੁੱਲ੍ਹ ਰਹੀ ਹੈ।" :
+              (curLang === "en" ? "Opening Google Pay UPI to book your ₹199 Online Beauty Class or Bridal Salon Appointment." :
+              "ऑनलाइन ब्यूटी क्लास या ब्राइडल सैलून अपॉइंटमेंट (₹199) बुक करने के लिए Google Pay UPI खुल रही है।");
+  showAndSpeak(msg);
+  setTimeout(() => {
+    window.location.href = `upi://pay?pa=${encodeURIComponent(LOCKED_UPI)}&pn=${encodeURIComponent("StyleVerse World Academy")}&am=199&cu=INR&tn=${encodeURIComponent("Beauty Class & Salon Booking")}`;
+  }, 600);
+}
+
+function openBeautyVideos() {
+  const msg = curLang === "pa" ? "ਮਾਸਟਰ ਬਿਊਟੀ ਐਕਸਪਰਟ ਦੇ ਬ੍ਰਾਈਡਲ ਅਤੇ ਸੈਲੂਨ ਟਿਪਸ ਵੀਡੀਓ ਖੁੱਲ੍ਹ ਰਹੇ ਹਨ।" :
+              (curLang === "en" ? "Opening Master Beauty Expert bridal & salon tutorial videos." :
+              "मास्टर ब्यूटी एक्सपर्ट के ब्राइडल और सैलून टिप्स वीडियो खुल रहे हैं।");
+  showAndSpeak(msg);
+  setTimeout(() => {
+    window.open("https://www.youtube.com/results?search_query=bridal+makeup+hair+smoothening+salon+tutorial+hindi", "_blank");
+  }, 500);
+}
+
+function shareWhatsApp() {
+  const text = "👑 StyleVerse World Academy — Unisex सैलून, ब्राइडल ब्यूटी कोर्स और वर्ल्ड नंबर-1 ब्रांड्स स्टोर (हिंदी • ਪੰਜਾਬੀ • English): https://d63602512-arch.github.io/styleverse/";
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+}
+
+function scrollToSec(id) {
+  if (id === "top") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+}
+
+let tx = 0;
+function animateTicker() {
+  const track = document.getElementById("tickerTrack");
+  if (track) {
+    tx -= 0.7;
+    if (Math.abs(tx) >= track.scrollWidth / 2) tx = 0;
+    track.style.transform = `translate3d(${tx}px, 0, 0)`;
+  }
+  requestAnimationFrame(animateTicker);
+}
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+
+renderApp(false);
+animateTicker();
+</script>
+</body>
+</html>
